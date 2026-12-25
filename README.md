@@ -1,27 +1,6 @@
 
 An end-to-end Business Intelligence project analyzing **7,043 telecom customers** and **$21.37M in total revenue** to diagnose the root causes behind a **26.5% churn rate** ($3.68M in cumulative lost revenue). The findings are delivered through an interactive **4-page Power BI dashboard** designed with a custom WE Telecom Egypt dark-purple visual theme.
 
----
-
-## Dashboard Snapshots
-
-### Landing Page
-![Landing Page](images/landing-page.jpeg)
-
-### 1. Executive Overview
-![Executive Overview](images/overview.jpg)
-
-### 2. Customer Intelligence
-![Customer Intelligence](images/customer-intelligence.jpg)
-
-### 3. Churn Analysis
-![Churn Analysis](images/churn-analysis.jpg)
-
-### 4. Support & Usage Performance
-![Support & Usage Performance](images/support-usage-performance.jpg)
-
----
-
 ## Project Objectives
 * **Quantify Revenue at Risk:** Track subscriber health, ARPU, and cumulative revenue loss caused by churn.
 * **Identify Churn Drivers:** Uncover which contracts, internet services, payment methods, and promotional offers correlate with the highest attrition.
@@ -35,19 +14,22 @@ An end-to-end Business Intelligence project analyzing **7,043 telecom customers*
 1. **Executive Overview**
    * High-level KPIs: **7.04K** Subscribers | **$21.37M** Total Revenue | **26.5%** Churn Rate | **$64.76** ARPU.
    * Tracks *Monthly Revenue vs. Churn Trend* across tenure bands, *Revenue Breakdown by Service Type*, *Contract Mix*, and *Internet Service Distribution*.
+![Executive Overview](images/overview.jpg)
 
 2. **Customer Intelligence**
    * Profile metrics: **46.51** Avg Age | **16.21%** Senior Citizens | **45.75%** Referred Customers | **30.0%** Dependents.
    * Explores *Gender Balance*, *Tenure Loyalty Segments*, *Payment & Billing Preferences*, and *Referral Impact on Acquisition*.
+![Customer Intelligence](images/customer-intelligence.jpg)
 
 3. **Churn Analysis**
    * Loss KPIs: **1,869 (~2K)** Churned Customers | **26.5%** Churn Rate | **$3.68M** Lost Revenue | **$74.44** Avg Monthly Charge (Churned).
    * Deep-dives into *Churn Rate by Contract Type*, *Tech Support & Online Security Impact*, *Offer Type Performance*, and an *Internet × Payment Method Risk Matrix Heatmap*.
+![Churn Analysis](images/churn-analysis.jpg)
 
 4. **Support & Usage Performance**
    * Usage KPIs: **20.52 GB** Avg Monthly Download | **67.4%** Unlimited Data Users | **29.02%** Premium Tech Support | **$22.96** Avg Long Distance Charges.
    * Analyzes *Entertainment Streaming vs. Data Usage*, *Value-Added Services (VAS) Adoption Rates*, *Extra Data Charges*, and *Tech Support vs. Refunds Impact*.
-
+![Support & Usage Performance](images/support-usage-performance.jpg)
 ---
 
 ## Key Findings & Insights
