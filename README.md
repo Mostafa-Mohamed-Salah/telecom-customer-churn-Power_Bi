@@ -36,22 +36,22 @@ Interactive **4-page Power BI dashboard** analyzing **7,043 telecom customers** 
 
 ### 1. Executive Overview
 - High-level KPIs, monthly revenue vs. churn trend, revenue by service type (Fiber Optic leads at ~$12.4M), contract mix (55.02% month-to-month), and subscriber counts.
-![Executive Overview](./overview.jpg)
+![Executive Overview](./Overview.png)
 
 ### 2. Customer Intelligence
 - Age, gender balance, senior citizen share, referrals, tenure loyalty segments, payment preferences, and acquisition impact.
-![Customer Intelligence](./customer-intelligence.jpg)
+![Customer Intelligence](./customer.png)
 
 ### 3. Churn Analysis
 - Churned volume, lost revenue, churn by contract/offer/support/security, and the Internet Service × Payment Method risk heatmap.
-![Churn Analysis](./churn-analysis.jpg)
+![Churn Analysis](./churn%20analysis.png)
 
 ### 4. Support & Usage Performance
 - Monthly GB usage, Unlimited Data share, streaming vs. non-streaming consumption, VAS adoption gaps, and support impact on refunds.
-![Support & Usage Performance](./support-usage-performance.jpg)
+![Support & Usage Performance](./usage%20Performance.png)
 
 ### Landing Page (Optional Cover)
-![Landing Page](./landing-page.jpeg)
+![Landing Page](./landing%20Page.jpeg)
 
 ---
 
@@ -63,4 +63,4 @@ Interactive **4-page Power BI dashboard** analyzing **7,043 telecom customers** 
 ---
 
 ## License
-Licensed under the MIT License — see [LICENSE](./LICENSE) (Mostafa Mohamed Salah).
+Licensed under the MIT License — see [LICENSE.md](./LICENSE.md) (Mostafa Mohamed Salah).
