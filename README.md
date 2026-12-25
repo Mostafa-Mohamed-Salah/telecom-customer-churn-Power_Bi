@@ -1,97 +1,77 @@
+# Telecom Customer Churn Analysis & Retention Dashboard
 
-An end-to-end Business Intelligence project analyzing **7,043 telecom customers** and **$21.37M in total revenue** to diagnose the root causes behind a **26.5% churn rate** ($3.68M in cumulative lost revenue). The findings are delivered through an interactive **4-page Power BI dashboard** designed with a custom WE Telecom Egypt dark-purple visual theme.
+Interactive **4-page Power BI dashboard** analyzing **7,043 telecom customers** (**$21.37M** total revenue) to diagnose a **26.5% churn rate** (**$3.68M** cumulative lost revenue), paired with Python outlier validation (IQR & Z-score) and actionable retention strategies.
 
-## Project Objectives
-* **Quantify Revenue at Risk:** Track subscriber health, ARPU, and cumulative revenue loss caused by churn.
-* **Identify Churn Drivers:** Uncover which contracts, internet services, payment methods, and promotional offers correlate with the highest attrition.
-* **Audit Data Quality:** Validate extreme values and outliers using statistical methods (IQR & Z-score) to distinguish true behavioral segments from data errors.
-* **Deliver Actionable Recommendations:** Translate insights into targeted retention strategies for high-risk cohorts.
+**Author:** Mostafa Mohamed Salah  
+**Tools:** Microsoft Power BI • DAX • Python (Pandas, NumPy) • Excel
 
 ---
 
-## Dashboard Architecture (4 Interactive Pages)
+## Executive KPIs & Dataset Overview
+- **Dataset:** `telecom_cleaned.csv` (7,043 customers, 34 columns)
+- **Total Revenue:** $21.37M
+- **Churn Rate:** 26.5% (~1,869 churned customers)
+- **Cumulative Lost Revenue:** $3.68M
+- **Average Monthly Charges (ARPU):** $64.76 overall vs. $74.44 among churned customers
 
-1. **Executive Overview**
-   * High-level KPIs: **7.04K** Subscribers | **$21.37M** Total Revenue | **26.5%** Churn Rate | **$64.76** ARPU.
-   * Tracks *Monthly Revenue vs. Churn Trend* across tenure bands, *Revenue Breakdown by Service Type*, *Contract Mix*, and *Internet Service Distribution*.
-![Executive Overview](./overview.jpg)
-
-2. **Customer Intelligence**
-   * Profile metrics: **46.51** Avg Age | **16.21%** Senior Citizens | **45.75%** Referred Customers | **30.0%** Dependents.
-   * Explores *Gender Balance*, *Tenure Loyalty Segments*, *Payment & Billing Preferences*, and *Referral Impact on Acquisition*.
-![Customer Intelligence](images/customer-intelligence.jpg)
-
-3. **Churn Analysis**
-   * Loss KPIs: **1,869 (~2K)** Churned Customers | **26.5%** Churn Rate | **$3.68M** Lost Revenue | **$74.44** Avg Monthly Charge (Churned).
-   * Deep-dives into *Churn Rate by Contract Type*, *Tech Support & Online Security Impact*, *Offer Type Performance*, and an *Internet × Payment Method Risk Matrix Heatmap*.
-![Churn Analysis](images/churn-analysis.jpg)
-
-4. **Support & Usage Performance**
-   * Usage KPIs: **20.52 GB** Avg Monthly Download | **67.4%** Unlimited Data Users | **29.02%** Premium Tech Support | **$22.96** Avg Long Distance Charges.
-   * Analyzes *Entertainment Streaming vs. Data Usage*, *Value-Added Services (VAS) Adoption Rates*, *Extra Data Charges*, and *Tech Support vs. Refunds Impact*.
-![Support & Usage Performance](images/support-usage-performance.jpg)
 ---
 
-## Key Findings & Insights
-
-| Churn Driver | Highest Risk Segment | Churn Rate | Benchmark / Comparison |
-| :--- | :--- | :---: | :--- |
-| **Contract Type** | Month-to-month | **42.7%** | vs. **2.8%** on Two-year contracts |
-| **Service × Payment** | Fiber Optic + Electronic Check | **53.2%** | vs. **15.2%** on Credit Card (auto) |
-| **Promotional Offer** | Offer E | **52.9%** | vs. **6.7%** on Offer A |
-| **Tech Support & Security** | No Tech Support / No Security | **~49.0%** | Significantly reduced with bundled support |
-| **Tenure (First Year)** | 0–12 Months | **47.4%** | **55.5%** of all churners left in year one |
-
-* **Leavers Pay More:** Churned customers had an average monthly charge of **$74.44** compared to **$61.27** for retained customers (**+21.5%** higher).
-* **Revenue Core vs. Risk:** **Fiber Optic** generates the largest revenue share (**$12.4M**) and highest data consumption/extra charges (**26.4K**), making it both the growth engine and the primary churn hotspot.
-* **Cross-Sell Gap:** Entertainment add-ons lead adoption (`Streaming Movies`: **38.79%**, `Streaming TV`: **38.44%**), while protection services lag behind (`Tech Support`: **29.02%**, `Online Security`: **28.67%**).
+## Key Churn Drivers
+- **Contract Type:** Month-to-month contracts hit **42.7%** churn (vs. **11.3%** for one-year and **2.8%** for two-year).
+- **High-Risk Combination:** **Fiber Optic + Electronic Check** reaches **53.2%** churn.
+- **Promotional Offers:** **Offer E** records **52.9%** churn (vs. **6.7%** for Offer A).
+- **Support & Security Gap:** Missing Tech Support / Online Security drives churn up to **~49%**.
+- **First-Year Exposure:** Over half of churners exit within their first 12 months.
 
 ---
 
 ## Data Quality & Outlier Validation
-A statistical audit (`IQR` and `Z-score > 3`) was conducted on `telecom_cleaned.csv` (7,043 rows × 34 columns):
-* **No IQR Outliers** in core fields: `Tenure`, `Monthly Charges`, `Total Charges`, `Age`, and `Avg Monthly Long Distance Charges`.
-* **Valid Behavioral Extremes Retained:**
-  * `Total Revenue` (21 IQR outliers): Loyal, long-tenure customers (~71.8 months avg) mostly on 2-year contracts with only **4.8% churn**.
-  * `Avg Monthly GB Download` (362 IQR outliers): Heavy data users (75.2 GB/mo avg; **85.4%** on Unlimited Data).
-  * `Total Extra Data Charges` (728 IQR outliers): **100%** of these users are outside Unlimited Data plans and exhibit a higher churn rate (**32.8%** vs. **25.8%**).
-  * `Total Refunds` & `Number of Referrals`: Zero-inflated / loyalty-driven distributions kept intact to preserve true business KPIs.
+- Audited numeric columns using **IQR** and **Z-score (> 3)** in Python (`Pandas`, `NumPy`).
+- **True Business Extremes Retained:** High-LTV loyal customers (tenure near 72 months, low churn), heavy GB downloaders (mostly Unlimited Data), and non-unlimited users incurring extra data charges (higher churn) were kept rather than deleted to avoid distorting revenue and retention diagnostics.
+- **Zero-Inflated Fields:** `Total Refunds` and `Total Extra Data Charges` were interpreted with behavioral flags rather than relying on IQR alone.
 
 ---
 
-## Strategic Recommendations
-1. **Migrate Month-to-Month Contracts:** Offer targeted incentives to convert flexible monthly users (55% of base) into 1-year or 2-year plans.
-2. **Promote Auto-Pay Adoption:** Encourage Electronic Check users to switch to automatic Bank Transfer or Credit Card billing to cut friction.
-3. **Bundle First-Year Tech Support:** Protect new subscribers (0–12 months) by bundling `Tech Support` and `Online Security` early in their lifecycle.
-4. **Audit Offer E & Fiber Experience:** Review the pricing, onboarding, and service quality for Offer E and Fiber Optic customers.
+## Dashboard Architecture (4 Pages + Cover)
+
+### 1. Executive Overview
+- High-level KPIs, monthly revenue vs. churn trend, revenue by service type (Fiber Optic leads at ~$12.4M), contract mix (55.02% month-to-month), and subscriber counts.
+![Executive Overview](./images/overview.jpg)
+
+### 2. Customer Intelligence
+- Age, gender balance, senior citizen share, referrals, tenure loyalty segments, payment preferences, and acquisition impact.
+![Customer Intelligence](./images/customer-intelligence.jpg)
+
+### 3. Churn Analysis
+- Churned volume, lost revenue, churn by contract/offer/support/security, and the Internet Service × Payment Method risk heatmap.
+![Churn Analysis](./images/churn-analysis.jpg)
+
+### 4. Support & Usage Performance
+- Monthly GB usage, Unlimited Data share, streaming vs. non-streaming consumption, VAS adoption gaps, and support impact on refunds.
+![Support & Usage Performance](./images/support-usage-performance.jpg)
+
+### Landing Page (Optional Cover)
+![Landing Page](./images/landing-page.jpeg)
 
 ---
 
-## Tools & Technologies
-* **Microsoft Power BI Desktop:** Interactive dashboard design, data modeling, and visual storytelling.
-* **DAX:** Custom KPI measures, churn rates, and dynamic segmentation.
-* **Python (Pandas, NumPy):** Exploratory Data Analysis (EDA), skewness, and IQR/Z-score outlier validation.
-* **Microsoft Excel:** Initial data inspection and tabular verification.
+## Actionable Recommendations
+1. **First-Year Onboarding:** Target 0–12 month cohorts with structured check-ins and migration paths to annual contracts.
+2. **Payment & Billing Friction:** Incentivize switching Fiber Optic + Electronic Check users to auto-pay (`Bank transfer` / `Credit card`).
+3. **Offer & VAS Bundling:** Audit **Offer E** terms and cross-sell Tech Support / Online Security to streaming-heavy segments.
 
 ---
 
 ## Repository Structure
 ```text
-├── data/
-│   └── telecom_cleaned.csv       # Cleaned dataset (7,043 customers, 34 columns)
-├── dashboard/
-│   └── churn_analysis.pbip       # Power BI Project file
-├── images/
-│   ├── landing-page.jpeg
-│   ├── overview.jpg
-│   ├── customer-intelligence.jpg
-│   ├── churn-analysis.jpg
-│   └── support-usage-performance.jpg
-├── README.md                     # Project documentation
-└── LICENSE                       # MIT License
-```
-
----
-
-## License
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+telecom-customer-churn-powerbi/
+├── README.md
+├── LICENSE
+├── telecom_cleaned.csv
+├── Telecom Report.pbix
+└── images/
+    ├── landing-page.jpeg
+    ├── overview.jpg
+    ├── customer-intelligence.jpg
+    ├── churn-analysis.jpg
+    └── support-usage-performance.jpg
