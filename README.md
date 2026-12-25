@@ -14,7 +14,7 @@ An end-to-end Business Intelligence project analyzing **7,043 telecom customers*
 1. **Executive Overview**
    * High-level KPIs: **7.04K** Subscribers | **$21.37M** Total Revenue | **26.5%** Churn Rate | **$64.76** ARPU.
    * Tracks *Monthly Revenue vs. Churn Trend* across tenure bands, *Revenue Breakdown by Service Type*, *Contract Mix*, and *Internet Service Distribution*.
-![Executive Overview](images/overview.jpg)
+![Executive Overview](./overview.jpg)
 
 2. **Customer Intelligence**
    * Profile metrics: **46.51** Avg Age | **16.21%** Senior Citizens | **45.75%** Referred Customers | **30.0%** Dependents.
