@@ -1,9 +1,3 @@
-# Telecom Customer Churn Analysis & Retention Dashboard
-
-![Power BI](https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)
-![DAX](https://img.shields.io/badge/DAX-Data%20Analysis-blueviolet?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-Pandas%20%7C%20NumPy-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Excel](https://img.shields.io/badge/Microsoft%20Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)
 
 An end-to-end Business Intelligence project analyzing **7,043 telecom customers** and **$21.37M in total revenue** to diagnose the root causes behind a **26.5% churn rate** ($3.68M in cumulative lost revenue). The findings are delivered through an interactive **4-page Power BI dashboard** designed with a custom WE Telecom Egypt dark-purple visual theme.
 
